@@ -1,0 +1,115 @@
+<section class="page-header">
+  <div class="page-header-text">
+    <h1>Today</h1>
+    <p class="muted">Your next practice session · {{formatDate lesson.created_at}}</p>
+  </div>
+  {{> streakBadge}}
+</section>
+
+<section class="stat-grid">
+  <div class="stat-card">
+    <div class="stat-label">Completion</div>
+    <div class="stat-value">{{stats.completion_pct}}%</div>
+    <div class="stat-sub">{{stats.completed_count}} / {{stats.total_lessons}} lessons</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Total practice</div>
+    <div class="stat-value">{{stats.total_hours}}h</div>
+    <div class="stat-sub">{{stats.total_sessions}} sessions</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Peak BPM</div>
+    <div class="stat-value">{{stats.peak_bpm}}</div>
+    <div class="stat-sub">personal best</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Avg rating</div>
+    <div class="stat-value">{{stats.avg_rating}}</div>
+    <div class="stat-sub">self-assessed</div>
+  </div>
+</section>
+
+{{#if lesson}}
+<section class="lesson-preview card">
+  <div class="lesson-preview-head">
+    <div class="phase-pill" style="background: {{phaseColor lesson.week.phase}}">{{phaseLabel lesson.week.phase}}</div>
+    <div class="lesson-meta muted">
+      Week {{lesson.week.week_number}} · Day {{lesson.day_of_week}} · {{lesson.duration_minutes}} min
+    </div>
+    {{#if isCompleted}}
+      <span class="chip chip-done">✓ Completed</span>
+    {{/if}}
+  </div>
+  <h2 class="lesson-title">{{lesson.week.title}}</h2>
+  <p class="lesson-focus">{{lesson.focus}}</p>
+
+  <div class="session-blocks">
+    <div class="block">
+      <div class="block-label">Warmup · {{lesson.warmup_json.minutes}}m</div>
+      <div class="block-body">{{lesson.warmup_json.exercise}}<br><span class="muted">Target: {{lesson.warmup_json.bpm}} BPM</span></div>
+    </div>
+    <div class="block">
+      <div class="block-label">Technique · {{lesson.technique_json.minutes}}m</div>
+      <div class="block-body">{{lesson.technique_json.name}}<br><span class="muted">Target: {{lesson.technique_json.bpm_target}} BPM</span></div>
+    </div>
+    <div class="block">
+      <div class="block-label">Theory · concept</div>
+      <div class="block-body">{{lesson.theory_json.topic}}</div>
+    </div>
+    <div class="block">
+      <div class="block-label">Application · {{lesson.application_json.minutes}}m</div>
+      <div class="block-body">{{lesson.application_json.song_or_lick}}<br><span class="muted">Key: {{lesson.application_json.key}}</span></div>
+    </div>
+  </div>
+
+  <div class="lesson-actions">
+    <a class="btn btn-primary" href="/lesson/{{lesson.day_number}}">Open lesson →</a>
+    <a class="btn" href="/practice">Practice room</a>
+  </div>
+</section>
+{{else}}
+<section class="empty-state">
+  <h2>No lesson for today</h2>
+  <p class="muted">Set a start date in <a href="/settings">Settings</a> to begin the 26-week curriculum.</p>
+</section>
+{{/if}}
+
+<section class="heatmap-section">
+  <div class="section-head">
+    <h2>Last 90 days</h2>
+    <span class="muted">Practice minutes per day</span>
+  </div>
+  <div class="heatmap" data-heatmap='{{{heatmapJSON}}}' data-heatmap-days="90"></div>
+  <div class="heatmap-legend">
+    <span class="muted">Less</span>
+    <span class="heat-swatch" data-level="0"></span>
+    <span class="heat-swatch" data-level="1"></span>
+    <span class="heat-swatch" data-level="2"></span>
+    <span class="heat-swatch" data-level="3"></span>
+    <span class="heat-swatch" data-level="4"></span>
+    <span class="muted">More</span>
+  </div>
+</section>
+
+<section class="recent-section">
+  <div class="section-head">
+    <h2>Recent sessions</h2>
+    <a href="/history" class="muted">See all →</a>
+  </div>
+  {{#if recent.length}}
+    <ul class="session-list">
+      {{#each recent}}
+        <li class="session-row">
+          <div class="session-date">{{shortDate practiced_on}}</div>
+          <div class="session-title">
+            {{#if lesson_title}}Day {{lesson_day}} · {{lesson_title}}{{else}}Free practice{{/if}}
+          </div>
+          <div class="session-mins">{{duration_minutes}}m</div>
+          <div class="session-bpm muted">{{#if bpm_achieved}}{{bpm_achieved}} BPM{{else}}—{{/if}}</div>
+        </li>
+      {{/each}}
+    </ul>
+  {{else}}
+    <p class="muted">No sessions logged yet. Complete today's lesson to start your streak.</p>
+  {{/if}}
+</section>

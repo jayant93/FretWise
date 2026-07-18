@@ -1,0 +1,42 @@
+<div class="widget fretboard-widget" data-widget="fretboard">
+  <div class="widget-header">
+    <h3>Fretboard</h3>
+    <span class="widget-hint">SVG · scale + chord overlay</span>
+  </div>
+  <div class="fretboard-controls">
+    <label class="control-group">
+      <span>Root</span>
+      <select class="fb-root">
+        <option>A</option><option>A#</option><option>B</option><option>C</option>
+        <option>C#</option><option>D</option><option>D#</option>
+        <option selected>E</option><option>F</option><option>F#</option>
+        <option>G</option><option>G#</option>
+      </select>
+    </label>
+    <label class="control-group">
+      <span>Pattern</span>
+      <select class="fb-pattern">
+        <option value="minor-pentatonic" selected>Minor pentatonic</option>
+        <option value="major-pentatonic">Major pentatonic</option>
+        <option value="major-scale">Major scale</option>
+        <option value="minor-scale">Natural minor</option>
+        <option value="blues">Blues scale</option>
+        <option value="dorian">Dorian mode</option>
+        <option value="mixolydian">Mixolydian mode</option>
+        <option value="chord-major">Major chord</option>
+        <option value="chord-minor">Minor chord</option>
+        <option value="chord-dom7">Dominant 7</option>
+      </select>
+    </label>
+    <label class="control-group">
+      <span>Show</span>
+      <select class="fb-labels">
+        <option value="intervals" selected>Intervals</option>
+        <option value="notes">Note names</option>
+      </select>
+    </label>
+  </div>
+  <div class="fretboard-svg-wrap">
+    <svg class="fretboard-svg" viewBox="0 0 900 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Guitar fretboard diagram"></svg>
+  </div>
+</div>

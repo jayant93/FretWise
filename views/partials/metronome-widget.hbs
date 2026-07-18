@@ -1,0 +1,43 @@
+<div class="widget metronome" data-widget="metronome">
+  <div class="widget-header">
+    <h3>Metronome</h3>
+    <span class="widget-hint">Web Audio scheduler · sample-accurate</span>
+  </div>
+  <div class="metronome-display">
+    <div class="bpm-readout">
+      <input type="number" class="bpm-input" value="80" min="30" max="300" step="1" aria-label="BPM">
+      <span class="bpm-suffix">BPM</span>
+    </div>
+    <div class="beat-indicator">
+      <span class="beat-dot" data-beat="1"></span>
+      <span class="beat-dot" data-beat="2"></span>
+      <span class="beat-dot" data-beat="3"></span>
+      <span class="beat-dot" data-beat="4"></span>
+    </div>
+  </div>
+  <div class="metronome-controls">
+    <label class="control-group">
+      <span>Time signature</span>
+      <select class="time-sig">
+        <option value="2">2/4</option>
+        <option value="3">3/4</option>
+        <option value="4" selected>4/4</option>
+        <option value="6">6/8</option>
+        <option value="7">7/8</option>
+      </select>
+    </label>
+    <label class="control-group">
+      <span>Subdivision</span>
+      <select class="subdivision">
+        <option value="1">Quarter</option>
+        <option value="2">8th notes</option>
+        <option value="3">Triplets</option>
+        <option value="4">16th notes</option>
+      </select>
+    </label>
+    <button class="btn btn-primary metronome-start">▶ Start</button>
+  </div>
+  <div class="bpm-slider-wrap">
+    <input type="range" class="bpm-slider" min="30" max="300" value="80" step="1">
+  </div>
+</div>

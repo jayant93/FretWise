@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Database files
+db/*.sqlite
+db/*.sqlite-shm
+db/*.sqlite-wal
+
+# Environment — never commit real secrets
+.env
+
+# Claude Code project settings
+.claude/
+
+# OS / editor
+.DS_Store
+*.swp
+*.swo
+.vscode/settings.json

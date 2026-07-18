@@ -1,0 +1,66 @@
+<section class="page-header">
+  <div class="page-header-text">
+    <h1>Practice history</h1>
+    <p class="muted">Every session · every BPM · the whole year</p>
+  </div>
+  {{> streakBadge}}
+</section>
+
+<section class="stat-grid">
+  <div class="stat-card">
+    <div class="stat-label">Total sessions</div>
+    <div class="stat-value">{{stats.total_sessions}}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Total hours</div>
+    <div class="stat-value">{{stats.total_hours}}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Peak BPM</div>
+    <div class="stat-value">{{stats.peak_bpm}}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Avg rating</div>
+    <div class="stat-value">{{stats.avg_rating}}</div>
+  </div>
+</section>
+
+<section class="heatmap-section">
+  <div class="section-head">
+    <h2>Last 365 days</h2>
+    <span class="muted">Every square is one day</span>
+  </div>
+  <div class="heatmap heatmap-year" data-heatmap='{{{heatmapJSON}}}' data-heatmap-days="365"></div>
+</section>
+
+<section class="section-card">
+  <h2>All sessions</h2>
+  {{#if sessions.length}}
+    <table class="session-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Lesson</th>
+          <th>Duration</th>
+          <th>BPM</th>
+          <th>Rating</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each sessions}}
+        <tr>
+          <td>{{shortDate practiced_on}}</td>
+          <td>{{#if lesson_title}}<a href="/lesson/{{lesson_day}}">Day {{lesson_day}}</a>{{else}}<span class="muted">free</span>{{/if}}</td>
+          <td>{{duration_minutes}}m</td>
+          <td>{{#if bpm_achieved}}{{bpm_achieved}}{{else}}<span class="muted">—</span>{{/if}}</td>
+          <td>{{#if self_rating}}{{self_rating}} / 5{{else}}<span class="muted">—</span>{{/if}}</td>
+          <td class="notes-cell">{{notes}}</td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  {{else}}
+    <p class="muted">No sessions yet — start with today's lesson.</p>
+  {{/if}}
+</section>

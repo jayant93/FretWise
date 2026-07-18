@@ -1,0 +1,108 @@
+<section class="page-header">
+  <div class="page-header-text">
+    <div class="crumbs muted">
+      <a href="/curriculum">Curriculum</a> ›
+      Week {{lesson.week.week_number}} · Day {{lesson.day_of_week}}
+    </div>
+    <h1>{{lesson.week.title}}</h1>
+    <div class="lesson-header-meta">
+      <span class="phase-pill" style="background: {{phaseColor lesson.week.phase}}">{{phaseLabel lesson.week.phase}}</span>
+      <span class="muted">Day {{lesson.day_number}} of {{sum 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5}} · {{lesson.duration_minutes}} min</span>
+      {{#if isCompleted}}<span class="chip chip-done">✓ Completed</span>{{/if}}
+    </div>
+  </div>
+  <div class="lesson-nav">
+    {{#if hasPrev}}<a class="btn" href="/lesson/{{prevDay}}">← Prev</a>{{/if}}
+    {{#if hasNext}}<a class="btn" href="/lesson/{{nextDay}}">Next →</a>{{/if}}
+  </div>
+</section>
+
+<section class="lesson-body">
+  <div class="lesson-focus-large">{{lesson.focus}}</div>
+
+  <div class="section-card">
+    <h2>1. Warmup <span class="muted">· {{lesson.warmup_json.minutes}} minutes</span></h2>
+    <p>{{lesson.warmup_json.exercise}}</p>
+    <p class="muted">Metronome target: <strong>{{lesson.warmup_json.bpm}} BPM</strong></p>
+  </div>
+
+  <div class="section-card">
+    <h2>2. Technique focus <span class="muted">· {{lesson.technique_json.minutes}} minutes</span></h2>
+    <p><strong>{{lesson.technique_json.name}}</strong></p>
+    <ul class="drill-list">
+      {{#each lesson.technique_json.drills}}
+        <li>{{this}}</li>
+      {{/each}}
+    </ul>
+    <p class="muted">Push to <strong>{{lesson.technique_json.bpm_target}} BPM</strong> — but only if you can play it cleanly at that tempo.</p>
+  </div>
+
+  <div class="section-card">
+    <h2>3. Theory <span class="muted">· concept of the day</span></h2>
+    <h3 class="theory-topic">{{lesson.theory_json.topic}}</h3>
+    <p class="theory-notes">{{lesson.theory_json.notes}}</p>
+  </div>
+
+  <div class="section-card">
+    <h2>4. Application <span class="muted">· {{lesson.application_json.minutes}} minutes</span></h2>
+    <p><strong>{{lesson.application_json.song_or_lick}}</strong></p>
+    <p class="muted">Key: {{lesson.application_json.key}}</p>
+  </div>
+
+  {{> fretboardWidget}}
+
+  <div class="section-card log-card">
+    <h2>Log this session</h2>
+    <form class="session-log-form" data-lesson-id="{{lesson.id}}">
+      <input type="hidden" name="lesson_id" value="{{lesson.id}}">
+      <div class="form-row">
+        <label>
+          <span>Duration (min)</span>
+          <input type="number" name="duration_minutes" value="{{lesson.duration_minutes}}" min="1" max="480" required>
+        </label>
+        <label>
+          <span>Peak BPM achieved</span>
+          <input type="number" name="bpm_achieved" min="30" max="300" placeholder="{{lesson.technique_json.bpm_target}}">
+        </label>
+        <label>
+          <span>Self rating (1–5)</span>
+          <input type="number" name="self_rating" min="1" max="5" value="3">
+        </label>
+      </div>
+      <label class="form-full">
+        <span>Techniques practiced</span>
+        <div class="chip-selector">
+          {{#each techniques}}
+            <label class="chip-check">
+              <input type="checkbox" name="techniques" value="{{slug}}"> {{name}}
+            </label>
+          {{/each}}
+        </div>
+      </label>
+      <label class="form-full">
+        <span>Notes</span>
+        <textarea name="notes" rows="3" placeholder="What clicked, what didn't, what to focus on tomorrow"></textarea>
+      </label>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Log session</button>
+        <span class="form-status muted"></span>
+      </div>
+    </form>
+  </div>
+
+  {{#if sessionsForLesson.length}}
+  <div class="section-card">
+    <h2>Previous attempts</h2>
+    <ul class="session-list">
+      {{#each sessionsForLesson}}
+        <li class="session-row">
+          <div class="session-date">{{shortDate practiced_on}}</div>
+          <div class="session-title">{{#if notes}}{{notes}}{{else}}<span class="muted">no notes</span>{{/if}}</div>
+          <div class="session-mins">{{duration_minutes}}m</div>
+          <div class="session-bpm muted">{{#if bpm_achieved}}{{bpm_achieved}} BPM{{else}}—{{/if}}</div>
+        </li>
+      {{/each}}
+    </ul>
+  </div>
+  {{/if}}
+</section>

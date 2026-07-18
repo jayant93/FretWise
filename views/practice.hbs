@@ -1,0 +1,96 @@
+<section class="page-header">
+  <div class="page-header-text">
+    <h1>Practice room</h1>
+    <p class="muted">Metronome · tuner · fretboard · backing tracks · session timer</p>
+  </div>
+  <div class="practice-timer" data-widget="timer">
+    <div class="timer-display">00:00</div>
+    <div class="timer-controls">
+      <button class="btn btn-primary timer-start">Start</button>
+      <button class="btn timer-reset">Reset</button>
+    </div>
+  </div>
+</section>
+
+{{#if lesson}}
+<section class="today-strip">
+  <span class="muted">Today's focus:</span>
+  <strong>{{lesson.week.title}}</strong>
+  <span class="muted">·</span>
+  <span>{{lesson.focus}}</span>
+  <a href="/lesson/{{lesson.day_number}}" class="btn btn-small">Open lesson</a>
+</section>
+{{/if}}
+
+<div class="practice-grid">
+  {{> metronomeWidget}}
+  {{> tunerWidget}}
+</div>
+
+{{> fretboardWidget}}
+
+<section class="widget backing-tracks" data-widget="backing">
+  <div class="widget-header">
+    <h3>Backing tracks</h3>
+    <span class="widget-hint">Loop over any progression · adjust tempo</span>
+  </div>
+  <div class="backing-list">
+    <div class="backing-item" data-progression="12-bar-blues-a">
+      <div class="backing-name">12-bar blues in A</div>
+      <div class="backing-desc muted">A7 · D7 · E7 · shuffle feel</div>
+      <button class="btn btn-small backing-play">Play</button>
+    </div>
+    <div class="backing-item" data-progression="1-5-6-4-g">
+      <div class="backing-name">I-V-vi-IV in G</div>
+      <div class="backing-desc muted">G · D · Em · C · pop progression</div>
+      <button class="btn btn-small backing-play">Play</button>
+    </div>
+    <div class="backing-item" data-progression="am-dm-g-c">
+      <div class="backing-name">Am · Dm · G · C</div>
+      <div class="backing-desc muted">Modal jazz-pop cycle</div>
+      <button class="btn btn-small backing-play">Play</button>
+    </div>
+    <div class="backing-item" data-progression="e-minor-vamp">
+      <div class="backing-name">E minor vamp</div>
+      <div class="backing-desc muted">Static Em · improvise freely</div>
+      <button class="btn btn-small backing-play">Play</button>
+    </div>
+  </div>
+  <div class="backing-controls">
+    <label>
+      <span>Tempo</span>
+      <input type="range" class="backing-tempo" min="60" max="180" value="100" step="1">
+      <span class="backing-tempo-out">100</span> BPM
+    </label>
+    <button class="btn backing-stop">Stop</button>
+  </div>
+  <p class="widget-hint">Synthesized in-browser via Web Audio — no audio files needed.</p>
+</section>
+
+<section class="widget" data-widget="quicklog">
+  <div class="widget-header">
+    <h3>Quick log</h3>
+    <span class="widget-hint">Log free practice (not tied to today's lesson)</span>
+  </div>
+  <form class="quicklog-form">
+    <div class="form-row">
+      <label><span>Duration (min)</span>
+        <input type="number" name="duration_minutes" value="30" min="1" max="480" required>
+      </label>
+      <label><span>Peak BPM</span>
+        <input type="number" name="bpm_achieved" min="30" max="300">
+      </label>
+      <label><span>Rating</span>
+        <input type="number" name="self_rating" min="1" max="5" value="3">
+      </label>
+    </div>
+    <label class="form-full">
+      <span>Notes</span>
+      <input type="text" name="notes" placeholder="What did you work on?">
+    </label>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Log free session</button>
+      <span class="form-status muted"></span>
+    </div>
+  </form>
+</section>

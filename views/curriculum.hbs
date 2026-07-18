@@ -1,0 +1,46 @@
+<section class="page-header">
+  <div class="page-header-text">
+    <h1>Curriculum</h1>
+    <p class="muted">26 weeks · ~130 lessons · 5 days/week · ≈45 min/day</p>
+  </div>
+</section>
+
+<section class="curriculum">
+  {{#each months}}
+  <div class="month-block">
+    <div class="month-head">
+      <div class="month-num">Month {{month}}</div>
+      <h2 class="month-title">{{title}}</h2>
+    </div>
+    <div class="week-grid">
+      {{#each weeks}}
+      <div class="week-card">
+        <div class="week-head">
+          <span class="week-num">W{{week_number}}</span>
+          <span class="phase-pill" style="background: {{phaseColor phase}}">{{phaseLabel phase}}</span>
+        </div>
+        <h3 class="week-title">{{title}}</h3>
+        <p class="week-desc muted">{{description}}</p>
+        <div class="week-progress">
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: {{progress_pct}}%"></div>
+          </div>
+          <div class="progress-text muted">{{lessons_completed}} / {{lessons_total}} days</div>
+        </div>
+        <details class="week-details">
+          <summary>Goals & lessons</summary>
+          <ul class="goals-list">
+            {{#each goals_json}}<li>{{this}}</li>{{/each}}
+          </ul>
+          <ul class="lesson-links">
+            {{#each lessons}}
+              <li><a href="/lesson/{{day_number}}">Day {{day_of_week}} · {{focus}}</a></li>
+            {{/each}}
+          </ul>
+        </details>
+      </div>
+      {{/each}}
+    </div>
+  </div>
+  {{/each}}
+</section>
